@@ -1,22 +1,26 @@
 spring:
   application:
     name: guess
+
 game:
   level:
     easy:
       path: F:\Java\Spring\Thymleaf\guess\src\main\resources\dictionary\1 easy words
       range:
         min: 3
-        max: 7
+        max: 5
     medium:
       path: F:\Java\Spring\Thymleaf\guess\src\main\resources\dictionary\2 medium words
       range:
-        min: 8
-        max: 13
+        min: 6
+        max: 8
     hard:
       path: F:\Java\Spring\Thymleaf\guess\src\main\resources\dictionary\3 hard words
       range:
-        min: 14
-        max: 18
+        min: 9
+        max: 10
 
   path-post-fix: characters words.txt
+
+server:
+  port: 8081

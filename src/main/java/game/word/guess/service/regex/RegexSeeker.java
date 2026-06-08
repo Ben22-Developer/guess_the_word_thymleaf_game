@@ -7,15 +7,15 @@ import java.util.stream.*;
 public class RegexSeeker {
 
     private final HashMap<String, String> formatToRegexMap = new HashMap<>();
+    private String word;
 
     public HashMap<String, Integer> getRegexToMatchingStringsNum (List<String> words)
     {
         List<String> word0s_1sList = getWord0s_1s(words.getFirst().length());
+        setRandomWord(words);
 
-        for (String word0s_1s : word0s_1sList)
-        {
-            String word = getRandomWord(words);
-            permutate(word, String.valueOf(word0s_1s.charAt(0)), getCharactersNotAtStringCurrIndex(word0s_1s, 0));
+        for (String word0s_1s : word0s_1sList) {
+            permutate(String.valueOf(word0s_1s.charAt(0)), getCharactersNotAtStringCurrIndex(word0s_1s,0));
         }
 
         return getMatchingRegexStringsNum(words);
@@ -25,7 +25,7 @@ public class RegexSeeker {
         List<String> word0s_1sList = new ArrayList<>();
         StringBuilder word0s_1s = getWord1s(wordLength);
 
-        for (int i = 0; i < wordLength; i++) {
+        for (int i = 0; i < wordLength-1; i++) {
             word0s_1s.replace(i, i+1, "0");
             word0s_1sList.add(word0s_1s.toString());
         }
@@ -38,16 +38,16 @@ public class RegexSeeker {
         StringBuilder builder = new StringBuilder();
 
         for (int i = 0; i < wordLength; i++)
-            builder.append(i);
+            builder.append("1");
 
         return builder;
     }
 
-    private String getRandomWord (List<String> words) {
-        return words.get( new SecureRandom().nextInt(words.size()) );
+    private void setRandomWord (List<String> words) {
+        this.word = words.get( new SecureRandom().nextInt(words.size()) );
     }
 
-    private void permutate (String word, String stringToBeginWith, List<Character> characters)
+    private void permutate (String stringToBeginWith, List<Character> characters)
     {
         StringBuilder builder = new StringBuilder(stringToBeginWith);
         String charactersString = getStringFromCharacters(characters);
@@ -57,14 +57,18 @@ public class RegexSeeker {
                 characters.size() == 1)
         {
             String format = stringToBeginWith + charactersString;
-            formatToRegexMap.put(format, getRegex(format, word,"[a-z]"));
+
+            if (formatToRegexMap.containsKey(format))
+                return;
+
+            formatToRegexMap.put(format, getRegex(format, "[a-z]"));
             return;
         }
 
         for (int i = 0; i < charactersString.length(); i++) {
             List<Character> characters1 = getCharactersNotAtStringCurrIndex(charactersString, i);
             builder.append(charactersString.charAt(i));
-            permutate(word,stringToBeginWith+charactersString.charAt(i), characters1);
+            permutate(stringToBeginWith+charactersString.charAt(i), characters1);
         }
     }
 
@@ -89,7 +93,7 @@ public class RegexSeeker {
         return builder.toString();
     }
 
-    private String getRegex (String format, String word, String char0Replacement) // ex: replace "0" by "[a-z]"
+    private String getRegex (String format, String char0Replacement) // ex: replace "0" by "[a-z]"
     {
         StringBuilder builder = new StringBuilder();
 
@@ -105,7 +109,9 @@ public class RegexSeeker {
 
     private HashMap<String, Integer> getMatchingRegexStringsNum (List<String> strings)
     {
-        List <String> keys = formatToRegexMap.keySet().stream().parallel().toList();
+        List <String> keys = formatToRegexMap.keySet().stream().parallel().collect(Collectors.toList());
+
+        Collections.shuffle(keys);
 
         HashMap<String, Integer> challengeToMatchingStrNumMap = new HashMap<>();
 

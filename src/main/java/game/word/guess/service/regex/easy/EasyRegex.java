@@ -15,23 +15,31 @@ public class EasyRegex implements GameLevelContract {
     private final Regex regex;
 
     @Value("${game.level.easy.range.min}")
-    private String minChars;
+    private int minChars;
 
     @Value("${game.level.easy.range.max}")
-    private String maxChars;
+    private int maxChars;
+
+    @Value("${game.level.easy.path}")
+    private String easyPath;
 
     @Override
     public int getWordsNum() {
-        return regex.getWordsNum();
+        return regex.getWordsNum(minChars, maxChars);
     }
 
     @Override
     public String constructPath() {
-        return "";
+        return regex.constructPath(easyPath, getWordsNum());
     }
 
     @Override
     public HashMap<String, Integer> getRegexToMatchingStringsNum() {
-        return null;
+        HashMap<String, Integer> map = new HashMap<>();
+
+        while (map.isEmpty()) {
+            map = regex.getRegexToMatchingStringsNum(constructPath());
+        }
+        return map;
     }
 }
