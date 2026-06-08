@@ -1,0 +1,134 @@
+package game.word.guess.service.regex;
+
+import java.security.*;
+import java.util.*;
+import java.util.stream.*;
+
+public class RegexSeeker {
+
+    private final HashMap<String, String> formatToRegexMap = new HashMap<>();
+
+    public HashMap<String, Integer> getRegexToMatchingStringsNum (List<String> words)
+    {
+        List<String> word0s_1sList = getWord0s_1s(words.getFirst().length());
+
+        for (String word0s_1s : word0s_1sList)
+        {
+            String word = getRandomWord(words);
+            permutate(word, String.valueOf(word0s_1s.charAt(0)), getCharactersNotAtStringCurrIndex(word0s_1s, 0));
+        }
+
+        return getMatchingRegexStringsNum(words);
+    }
+
+    private List<String> getWord0s_1s (int wordLength) {
+        List<String> word0s_1sList = new ArrayList<>();
+        StringBuilder word0s_1s = getWord1s(wordLength);
+
+        for (int i = 0; i < wordLength; i++) {
+            word0s_1s.replace(i, i+1, "0");
+            word0s_1sList.add(word0s_1s.toString());
+        }
+
+        return word0s_1sList;
+    }
+
+    private StringBuilder getWord1s (int wordLength) {
+
+        StringBuilder builder = new StringBuilder();
+
+        for (int i = 0; i < wordLength; i++)
+            builder.append(i);
+
+        return builder;
+    }
+
+    private String getRandomWord (List<String> words) {
+        return words.get( new SecureRandom().nextInt(words.size()) );
+    }
+
+    private void permutate (String word, String stringToBeginWith, List<Character> characters)
+    {
+        StringBuilder builder = new StringBuilder(stringToBeginWith);
+        String charactersString = getStringFromCharacters(characters);
+
+        if ((stringToBeginWith.matches("[1]{2,}") && charactersString.matches("[1]{2,}")) ||
+                (stringToBeginWith.matches("[0]{2,}") && charactersString.matches("[0]{2,}")) ||
+                characters.size() == 1)
+        {
+            String format = stringToBeginWith + charactersString;
+            formatToRegexMap.put(format, getRegex(format, word,"[a-z]"));
+            return;
+        }
+
+        for (int i = 0; i < charactersString.length(); i++) {
+            List<Character> characters1 = getCharactersNotAtStringCurrIndex(charactersString, i);
+            builder.append(charactersString.charAt(i));
+            permutate(word,stringToBeginWith+charactersString.charAt(i), characters1);
+        }
+    }
+
+    private List<Character> getCharactersNotAtStringCurrIndex (String string, int currIndex)
+    {
+        List<Character> characters = new ArrayList<>();
+
+        for (int i = 0; i < string.length(); i++) {
+
+            if (i == currIndex)
+                continue;
+            characters.add(string.charAt(i));
+        }
+
+        return characters;
+    }
+
+    private String getStringFromCharacters (List<Character> characters)
+    {
+        StringBuilder builder = new StringBuilder();
+        characters.forEach(builder::append);
+        return builder.toString();
+    }
+
+    private String getRegex (String format, String word, String char0Replacement) // ex: replace "0" by "[a-z]"
+    {
+        StringBuilder builder = new StringBuilder();
+
+        for (int i = 0; i < format.length(); i++) {
+
+            if (String.valueOf(format.charAt(i)).equals("0"))
+                builder.append(char0Replacement);
+            else
+                builder.append(word.charAt(i));
+        }
+        return builder.toString();
+    }
+
+    private HashMap<String, Integer> getMatchingRegexStringsNum (List<String> strings)
+    {
+        List <String> keys = formatToRegexMap.keySet().stream().parallel().toList();
+
+        HashMap<String, Integer> challengeToMatchingStrNumMap = new HashMap<>();
+
+        for (String key : keys){
+
+            String regex = formatToRegexMap.get(key);
+
+            List<String> matches = getMatchingRegexStrings(strings, regex);
+
+            if (matches.size() > 2) {
+                challengeToMatchingStrNumMap.put(regex, matches.size());
+                break;
+            }
+        }
+        return challengeToMatchingStrNumMap;
+    }
+
+    private List<String> getMatchingRegexStrings (List<String> strings, String regex)
+    {
+        return strings
+                .stream()
+                .parallel()
+                .filter(e -> e.matches(regex))
+                .collect(Collectors.toUnmodifiableList());
+    }
+}
