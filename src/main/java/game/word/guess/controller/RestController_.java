@@ -1,5 +1,6 @@
 package game.word.guess.controller;
 
+import game.word.guess.dto.*;
 import game.word.guess.enum_.*;
 import game.word.guess.service.*;
 import lombok.*;
@@ -13,8 +14,8 @@ public class RestController_
 {
     private final GameUtilityService gameUtilityService;
 
-    @GetMapping("/regex/{gameLevel}")
-    public HashMap<String, Integer> getRegexToMatchingStringsNum (@PathVariable GameLevel gameLevel) {
+    @GetMapping("/puzzle/{gameLevel}")
+    public Puzzle_Answers getRegexToMatchingStringsNum (@PathVariable GameLevel gameLevel) {
         return gameUtilityService.getRegexToMatchingStringsNum(gameLevel);
     }
 

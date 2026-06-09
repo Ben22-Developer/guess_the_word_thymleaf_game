@@ -1,15 +1,17 @@
-package game.word.guess.service.regex;
+package game.word.guess.service.puzzle;
+
+import game.word.guess.dto.*;
 
 import java.security.*;
 import java.util.*;
 import java.util.stream.*;
 
-public class RegexSeeker {
+public class PuzzleSeeker {
 
     private final HashMap<String, String> formatToRegexMap = new HashMap<>();
     private String word;
 
-    public HashMap<String, Integer> getRegexToMatchingStringsNum (List<String> words)
+    public Puzzle_Answers getRegexToMatchingStringsNum (List<String> words)
     {
         List<String> word0s_1sList = getWord0s_1s(words.getFirst().length());
         setRandomWord(words);
@@ -107,13 +109,13 @@ public class RegexSeeker {
         return builder.toString();
     }
 
-    private HashMap<String, Integer> getMatchingRegexStringsNum (List<String> strings)
+    private Puzzle_Answers getMatchingRegexStringsNum (List<String> strings)
     {
         List <String> keys = formatToRegexMap.keySet().stream().parallel().collect(Collectors.toList());
 
         Collections.shuffle(keys);
 
-        HashMap<String, Integer> challengeToMatchingStrNumMap = new HashMap<>();
+        Puzzle_Answers puzzleAnswers = new Puzzle_Answers();
 
         for (String key : keys){
 
@@ -122,11 +124,11 @@ public class RegexSeeker {
             List<String> matches = getMatchingRegexStrings(strings, regex);
 
             if (matches.size() > 2) {
-                challengeToMatchingStrNumMap.put(regex, matches.size());
+                setPuzzleData(puzzleAnswers, regex, matches.size());
                 break;
             }
         }
-        return challengeToMatchingStrNumMap;
+        return puzzleAnswers;
     }
 
     private List<String> getMatchingRegexStrings (List<String> strings, String regex)
@@ -136,5 +138,17 @@ public class RegexSeeker {
                 .parallel()
                 .filter(e -> e.matches(regex))
                 .collect(Collectors.toUnmodifiableList());
+    }
+
+    private void setPuzzleData (Puzzle_Answers puzzleAnswers, String puzzle, int possibleAnswerNum)
+    {
+        List<String> answers = new ArrayList<>();
+        possibleAnswerNum = possibleAnswerNum >= 5 ? 5 : possibleAnswerNum;
+
+        for (int i = 0; i < possibleAnswerNum; i++)
+            answers.add("");
+
+        puzzleAnswers.setAnswers(answers);
+        puzzleAnswers.setPuzzle(puzzle);
     }
 }
