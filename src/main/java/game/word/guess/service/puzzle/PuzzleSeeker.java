@@ -124,6 +124,7 @@ public class PuzzleSeeker {
             List<String> matches = getMatchingRegexStrings(strings, regex);
 
             if (matches.size() > 2) {
+                System.out.println("Matches: " + matches);
                 setPuzzleData(puzzleAnswers, regex, matches.size());
                 break;
             }
