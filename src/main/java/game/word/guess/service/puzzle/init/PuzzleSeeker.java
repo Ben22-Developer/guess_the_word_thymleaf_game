@@ -1,6 +1,7 @@
-package game.word.guess.service.puzzle;
+package game.word.guess.service.puzzle.init;
 
 import game.word.guess.dto.*;
+import game.word.guess.enum_.*;
 
 import java.security.*;
 import java.util.*;
@@ -11,7 +12,7 @@ public class PuzzleSeeker {
     private final HashMap<String, String> formatToRegexMap = new HashMap<>();
     private String word;
 
-    public Puzzle_Answers getRegexToMatchingStringsNum (List<String> words)
+    public Puzzle_Answers getRegexToMatchingStringsNum (List<String> words, GameLevel gameLevel)
     {
         List<String> word0s_1sList = getWord0s_1s(words.getFirst().length());
         setRandomWord(words);
@@ -20,7 +21,7 @@ public class PuzzleSeeker {
             permutate(String.valueOf(word0s_1s.charAt(0)), getCharactersNotAtStringCurrIndex(word0s_1s,0));
         }
 
-        return getMatchingRegexStringsNum(words);
+        return getMatchingRegexStringsNum(words, gameLevel);
     }
 
     private List<String> getWord0s_1s (int wordLength) {
@@ -109,7 +110,7 @@ public class PuzzleSeeker {
         return builder.toString();
     }
 
-    private Puzzle_Answers getMatchingRegexStringsNum (List<String> strings)
+    private Puzzle_Answers getMatchingRegexStringsNum (List<String> strings, GameLevel gameLevel)
     {
         List <String> keys = formatToRegexMap.keySet().stream().parallel().collect(Collectors.toList());
 
@@ -125,7 +126,7 @@ public class PuzzleSeeker {
 
             if (matches.size() > 2) {
                 System.out.println("Matches: " + matches);
-                setPuzzleData(puzzleAnswers, regex, matches.size());
+                setPuzzleData(puzzleAnswers, regex, matches.size(), gameLevel);
                 break;
             }
         }
@@ -141,7 +142,7 @@ public class PuzzleSeeker {
                 .collect(Collectors.toUnmodifiableList());
     }
 
-    private void setPuzzleData (Puzzle_Answers puzzleAnswers, String puzzle, int possibleAnswerNum)
+    private void setPuzzleData (Puzzle_Answers puzzleAnswers, String puzzle, int possibleAnswerNum, GameLevel gameLevel)
     {
         List<String> answers = new ArrayList<>();
         possibleAnswerNum = possibleAnswerNum >= 5 ? 5 : possibleAnswerNum;
@@ -150,6 +151,7 @@ public class PuzzleSeeker {
             answers.add("");
 
         puzzleAnswers.setAnswers(answers);
-        puzzleAnswers.setPuzzle(puzzle);
+        puzzleAnswers.setPuzzle(puzzle.replace("[a-z]", "_ "));
+        puzzleAnswers.setGameLevel(gameLevel);
     }
 }

@@ -1,0 +1,27 @@
+* {
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.userAnswer {
+    height: 2.5rem;
+    font-size: 1rem;
+    background-color: rgba(255, 255, 255, 0.219);
+    color: white;
+    border: none;
+}
+
+.button.gameButton {
+    background: rgb(68, 68, 68);
+    font-size: 1.1rem;
+}
+
+.gameLevel {
+    margin-bottom: .5rem;
+    a {
+       color:aliceblue;
+    }
+}
+
+.unDecoratedAnchor {
+    text-decoration: none;
+}

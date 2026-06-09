@@ -1,13 +1,12 @@
-package game.word.guess.service.puzzle.easy;
+package game.word.guess.service.puzzle.level.easy;
 
 import game.word.guess.dto.*;
+import game.word.guess.enum_.*;
+import game.word.guess.service.puzzle.init.*;
+import game.word.guess.service.puzzle.level.contract.*;
 import org.springframework.beans.factory.annotation.Value;
-import game.word.guess.service.puzzle.*;
-import game.word.guess.service.puzzle.contract.*;
 import lombok.*;
 import org.springframework.stereotype.*;
-
-import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -35,11 +34,16 @@ public class EasyPuzzle implements GameLevelContract {
     }
 
     @Override
+    public String constructPath(int wordsNum) {
+        return puzzle.constructPath(easyPath, wordsNum);
+    }
+
+    @Override
     public Puzzle_Answers getPuzzleToCorrespondingAnswers() {
         Puzzle_Answers puzzle_answers = new Puzzle_Answers();
 
         while (puzzle_answers.getPuzzle() == null) {
-            puzzle_answers = puzzle.getRegexToMatchingStringsNum(constructPath());
+            puzzle_answers = puzzle.getRegexToMatchingStringsNum(constructPath(), GameLevel.EASY);
         }
         return puzzle_answers;
     }

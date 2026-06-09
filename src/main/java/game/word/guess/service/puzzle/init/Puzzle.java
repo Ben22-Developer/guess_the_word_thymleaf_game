@@ -1,6 +1,7 @@
-package game.word.guess.service.puzzle;
+package game.word.guess.service.puzzle.init;
 
 import game.word.guess.dto.*;
+import game.word.guess.enum_.*;
 import game.word.guess.repository.*;
 import lombok.*;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,8 +27,8 @@ public class Puzzle {
         return unCompletedPath + "\\" + wordsNum + " " + pathPostFix;
     }
 
-    public Puzzle_Answers getRegexToMatchingStringsNum(String path) {
+    public Puzzle_Answers getRegexToMatchingStringsNum(String path, GameLevel gameLevel) {
         List<String> stringsInFile = retrieveFileStrings.readStringsInFile(path);
-        return new PuzzleSeeker().getRegexToMatchingStringsNum(stringsInFile);
+        return new PuzzleSeeker().getRegexToMatchingStringsNum(stringsInFile, gameLevel);
     }
 }

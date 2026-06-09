@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shorthandcss@1.1.1/dist/shorthand.min.css" />-->
+<!--    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Muli:200,300,400,500,600,700,800,900&display=swap" />-->
+<!--    <link rel="stylesheet" type="text/css"-->
+<!--          href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css" />-->
+<!--    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />-->
+<!--</head>-->
+
+
+<nav th:fragment="header" class="w-100pc flex flex-column md-flex-row md-px-10 py-5 bg-black fg-white">
+    <div style="display: flex; gap: 1rem; align-items: center;">
+        <a href="#" class="flex items-center p-2 mr-4 no-underline">
+            <img th:src="@{/image/logo.png}" style="height: 4rem;" alt="logo image">
+        </a>
+        <h2 style="color: white;">Guess It</h2>
+    </div>
+</nav>
+
+<footer class="p-5 md-p-l5 bg-indigo-lightest-10" th:fragment="${footer}">
+    <div class="flex flex-wrap">
+        <div style="display: flex; gap: 1rem; align-items: center; justify-content: center; width: 100%;">
+            <img th:src="@{/image/logo.png}" style="height: 4rem;" alt="logo image">
+            <div style="color: white; ">
+                <h2>Guess the Next Character</h2>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</html>
